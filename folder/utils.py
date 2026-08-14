@@ -1,0 +1,8 @@
+from passlib.context import CryptContext
+pwd_context = CryptContext(schemes=["argon2"],deprecated="auto")
+
+def hash(password:str):
+  return pwd_context.hash(password)
+
+def verify_pass(plain_pwd, hased_pwd):
+  return pwd_context.verify(plain_pwd,hased_pwd)

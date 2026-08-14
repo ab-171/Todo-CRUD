@@ -3,17 +3,18 @@ from sqlalchemy import insert, update
 from folder.schemas import Task
 from folder.database import get_db
 from sqlalchemy.orm import Session
-from folder.models import Tasks
+from folder.models import Tasks, User
+from oauth2 import get_current_user
 
 router = APIRouter()
 
-@router.post("/add-task/{id}")
-async def add_new_task(task:Task,id:str,db:Session = Depends(get_db)):
+@router.post("/add-task")
+async def add_new_task(task:Task,current_user:User = Depends(get_current_user),db:Session = Depends(get_db)):
   try:
     nttbi = insert(Tasks).values(
     task_name=task.task_name,
     priority_level=task.priority_level,
-    user_id=id
+    user_id=current_user.user_id
     )
     db.execute(nttbi)
     db.commit()

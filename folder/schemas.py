@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic import BaseModel, EmailStr
 
 class CreateUser(BaseModel):
@@ -11,3 +13,10 @@ class GetUser(BaseModel):
 class Task(BaseModel):
   task_name:str
   priority_level:int
+
+class TokenData(BaseModel):
+  id:Optional[str] = None
+
+class Token(BaseModel):
+  access_token:str
+  token_type:str

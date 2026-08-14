@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from folder.database import Base,engine
-from .routers import user,tasks
+from .routers import user,tasks,auth
 
 from . import models
 
@@ -11,3 +11,4 @@ app = FastAPI()
 
 app.include_router(user.router)
 app.include_router(tasks.router)
+app.include_router(auth.router)
