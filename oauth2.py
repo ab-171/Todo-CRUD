@@ -39,7 +39,7 @@ def verify_access_token(token:str,credentials_exceptions):
 #explanation for this is needed
 def get_current_user(token:str = Depends(oauth2_scheme),db:Session = Depends(get_db)):
   credential_exception = HTTPException(401,detail="Couldnt verify access token",headers={"WWW-Authenticate":"Bearer"})
-  token = verify_access_token(token, credentials_exceptions=credential_exception)
+  token = verify_access_token(token,credential_exception)
   utg = select(User).where(User.user_id == token.id)
   user = db.execute(utg).scalar_one_or_none()
   if user is None:
