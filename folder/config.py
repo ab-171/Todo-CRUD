@@ -1,4 +1,8 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from authlib.integrations.starlette_client import OAuth
+from starlette.config import Config
+
+config = Config('.env')
 
 class Settings(BaseSettings):
   database_password:str

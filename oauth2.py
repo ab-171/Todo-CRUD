@@ -17,10 +17,10 @@ ALGORITHM = settings.algorithm
 ACCESS_TOKEN_EXPIRE_MINUTES = settings.access_token_expiry
 
 def create_access_token(data:dict):
-  to_encode = data.copy()
-  expiry = datetime.now() + timedelta(minutes = ACCESS_TOKEN_EXPIRE_MINUTES)
-  to_encode.update({"exp":expiry})
-  encoded_jwt = jwt.encode(to_encode,SECRET_KEY,ALGORITHM)
+  data_copy = data.copy()
+  expiry = datatime.now() + timedelta(minutes = ACCESS_TOKEN_EXPIRE_MINUTES)
+  data_copy.update({"exp":expiry})
+  encoded_jwt = jwt.encode(data_copy)
   return encoded_jwt
 
 def verify_access_token(token:str,credentials_exceptions):
@@ -36,6 +36,7 @@ def verify_access_token(token:str,credentials_exceptions):
     print(e)
   return token_data
 
+#explanation for this is needed
 def get_current_user(token:str = Depends(oauth2_scheme),db:Session = Depends(get_db)):
   credential_exception = HTTPException(401,detail="Couldnt verify access token",headers={"WWW-Authenticate":"Bearer"})
   token = verify_access_token(token, credentials_exceptions=credential_exception)
