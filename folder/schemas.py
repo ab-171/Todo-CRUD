@@ -20,3 +20,12 @@ class TokenData(BaseModel):
 class Token(BaseModel):
   access_token:str
   token_type:str
+
+class TaskUpdate(BaseModel):
+  task_name:str
+  is_completed:bool
+
+class CreatedNewTask(BaseModel):
+  task_name:str
+  is_completed:bool
+  priority_level:int

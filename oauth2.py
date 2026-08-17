@@ -18,9 +18,9 @@ ACCESS_TOKEN_EXPIRE_MINUTES = settings.access_token_expiry
 
 def create_access_token(data:dict):
   data_copy = data.copy()
-  expiry = datatime.now() + timedelta(minutes = ACCESS_TOKEN_EXPIRE_MINUTES)
+  expiry = datetime.now() + timedelta(minutes = ACCESS_TOKEN_EXPIRE_MINUTES)
   data_copy.update({"exp":expiry})
-  encoded_jwt = jwt.encode(data_copy)
+  encoded_jwt = jwt.encode(data_copy,SECRET_KEY,ALGORITHM)
   return encoded_jwt
 
 def verify_access_token(token:str,credentials_exceptions):

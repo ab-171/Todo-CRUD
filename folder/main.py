@@ -1,5 +1,4 @@
 from fastapi import FastAPI
-
 from folder.database import Base,engine
 from .routers import user,tasks,auth
 
